@@ -296,7 +296,6 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
     <div class="head">
       <div>
         <h2>Photography.</h2>
-        <p class="sub">Personal Work, Shot in My Spare Time</p>
       </div>
       <div class="arrows">
         <button type="button" id="shelfPrev" aria-label="Scroll photos back">‹</button>
@@ -497,16 +496,16 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
 
-  // Photography, in the order Andres chose. f: file name in img/photos (the -s file is the gallery size), w/h: full size in pixels.
+  // Photography, in the order Andres chose (1, 2, 4, 3, 5, 7, 8, 6, 9 of his upload). f: file name in img/photos (the -s file is the gallery size), w/h: full size in pixels.
   const photos = [
     { f: 'golden-gate-skyline', w: 1349, h: 2000, alt: 'A Golden Gate Bridge tower in front of the San Francisco skyline under amber clouds' },
     { f: 'bunker-cyclist', w: 1500, h: 2000, alt: 'A cyclist in golden light inside a concrete bunker, looking out toward the sunset' },
-    { f: 'handlebars', w: 1125, h: 2000, alt: "Looking down at a road bike's handlebars and bike computer as the road blurs past" },
     { f: 'beach-silhouette', w: 1500, h: 2000, alt: 'A cyclist silhouetted against a pink and orange sunset over the ocean' },
+    { f: 'handlebars', w: 1125, h: 2000, alt: "Looking down at a road bike's handlebars and bike computer as the road blurs past" },
     { f: 'half-dome', w: 1500, h: 2000, alt: 'Half Dome in Yosemite lit by the last sun under pink clouds' },
-    { f: 'forest-cyclist', w: 1500, h: 2000, alt: 'A cyclist riding fast through a forest, the trees streaked with motion blur' },
     { f: 'golden-gate-fog', w: 1500, h: 2000, alt: 'The top of a Golden Gate Bridge tower rising out of a sea of fog' },
     { f: 'valley-overlook', w: 1600, h: 2000, alt: 'A hiker on a granite boulder looking out over a forested valley and granite cliffs' },
+    { f: 'forest-cyclist', w: 1500, h: 2000, alt: 'A cyclist riding fast through a forest, the trees streaked with motion blur' },
     { f: 'pink-beanie', w: 1125, h: 2000, alt: 'A smiling woman in a pink beanie and green jacket, backlit by the sun in a pine forest' }
   ];
   const shelf = document.getElementById('shelf');
