@@ -106,9 +106,8 @@ nav .scroll a:hover{color:#fff}
 .card:hover h3{color:var(--blue)}
 
 /* social */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
 .stat{display:flex;flex-direction:column;min-height:320px;padding:28px 24px 24px;border-radius:24px;background:#1d1d1f;color:var(--light);text-decoration:none;transition:background .3s}
 .stat:hover{background:#2a2a2d}
 .stat .n{font:900 clamp(48px,5.4vw,76px)/1 var(--fd);letter-spacing:-.02em;white-space:nowrap}
@@ -116,6 +115,16 @@ nav .scroll a:hover{color:#fff}
 .stat h3{margin-top:auto;padding-top:28px}
 .stat .r{color:var(--muted);font-size:15px;margin-top:6px}
 .stat .go{color:var(--blued);font-size:15px;margin-top:14px}
+/* the featured card: Andres's pick, full width above the rest, which stay in view order */
+.stat.feat{grid-column:1/-1;flex-direction:row;padding:0;overflow:hidden;min-height:0}
+.feat .txt{flex:1;display:flex;flex-direction:column;padding:clamp(28px,4vw,56px)}
+.feat img{flex:none;width:min(42%,460px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;transition:transform .6s ease}
+.feat:hover img{transform:scale(1.03)}
+.feat .tag{align-self:flex-start;margin-bottom:24px;padding:6px 14px;border-radius:980px;background:rgba(41,151,255,.16);color:var(--blued);font:600 14px var(--fd)}
+.feat .n{font-size:clamp(64px,8vw,112px)}
+.feat h3{font-size:clamp(28px,3.2vw,40px)}
+.feat .r,.feat .go{font-size:17px}
+@media (max-width:700px){.stat.feat{flex-direction:column-reverse}.feat img{width:100%;height:min(90vw,460px);aspect-ratio:auto}.feat .txt{padding:28px 24px 24px}}
 .personal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:40px;color:var(--muted);font-size:15px}
 .personal a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:980px;background:#1d1d1f;color:var(--light);text-decoration:none;font-size:15px}
 .personal a:hover{background:#2a2a2d}
@@ -296,6 +305,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
     <div class="head">
       <div>
         <h2>Photography.</h2>
+        <p class="sub">Snapping photos outside is fun.</p>
       </div>
       <div class="arrows">
         <button type="button" id="shelfPrev" aria-label="Scroll photos back">‹</button>
@@ -400,7 +410,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
 
   const social = [
     { n: '1.3M', u: 'Views Across Instagram and TikTok', t: '100 Thieves x Channing Tatum', c: 'MGM / United Artists', r: 'Writer, Director & Producer', p: 'TikTok', href: 'https://www.tiktok.com/@100thieves/video/7065061063427132718' },
-    { n: '821K', u: 'Views', t: 'Patrick Bagman', c: 'Peak Design Parody Skit', r: 'Shooter, Director & Producer', p: 'Instagram', href: 'https://www.instagram.com/peakdesign/reel/DIOwKrpsoIR/' },
+    { fav: 'My Favorite', img: 'img/patrick-bagman.jpg', n: '821K', u: 'Views', t: 'Patrick Bagman', c: 'Peak Design Parody Skit', r: 'Shooter, Director & Producer', p: 'Instagram', href: 'https://www.instagram.com/peakdesign/reel/DIOwKrpsoIR/' },
     { n: '600K', u: 'Views', t: 'Pro Tripod with Jimmy Chin', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DLC-hpEMRFe/' },
     { n: '322K', u: 'Views', t: 'Mini Jimmy Instructional', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DMNtQtysG1I/' }
   ];
@@ -469,14 +479,20 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
   document.getElementById('mosaic').innerHTML = ['jeHV9_S1kSA', '9SjDpMkO_vA', 'j2AEUZTtaSU', 'REVST7jSGb8', 'xcBovwfnU8k', 'w9qWMJHqypg']
     .map(id => { const v = yt(id); return `<img src="${v.thumb}" data-alt="${v.alt}" alt="">`; }).join('');
 
-  document.getElementById('stats').innerHTML = social.map(s => `
-    <a class="stat" href="${esc(s.href)}" target="_blank" rel="noopener">
+  // Andres's favorite leads as a wide card; the rest follow from most to fewest views.
+  const statCard = s => `
+    <a class="stat${s.fav ? ' feat' : ''}" href="${esc(s.href)}" target="_blank" rel="noopener">${s.fav ? `
+      <div class="txt">
+      <span class="tag">${esc(s.fav)}</span>` : ''}
       <span class="n">${esc(s.n)}</span>
       <span class="u">${esc(s.u)}</span>
       <h3>${esc(s.t)}</h3>
       <span class="r">${esc(s.c)}<br>${esc(s.r)}</span>
-      <span class="go">Watch on ${esc(s.p)} ↗</span>
-    </a>`).join('');
+      <span class="go">Watch on ${esc(s.p)} ↗</span>${s.fav ? `
+      </div>
+      <img src="${esc(s.img)}" width="667" height="1080" alt="The Patrick Bagman character in a clear raincoat, holding up a rolling bag">` : ''}
+    </a>`;
+  document.getElementById('stats').innerHTML = [...social.filter(s => s.fav), ...social.filter(s => !s.fav)].map(statCard).join('');
 
   document.getElementById('jobs').innerHTML = jobs.map(j => `
     <li><span class="y">${esc(j.y)}</span><div><h3>${esc(j.t)} <span>· ${esc(j.c)}</span></h3><p>${esc(j.p)}</p></div></li>`).join('');
