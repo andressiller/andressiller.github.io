@@ -107,6 +107,7 @@ nav .scroll a:hover{color:#fff}
 
 /* social */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
 .stat{display:flex;flex-direction:column;min-height:320px;padding:28px 24px 24px;border-radius:24px;background:#1d1d1f;color:var(--light);text-decoration:none;transition:background .3s}
 .stat:hover{background:#2a2a2d}
@@ -115,19 +116,19 @@ nav .scroll a:hover{color:#fff}
 .stat h3{margin-top:auto;padding-top:28px}
 .stat .r{color:var(--muted);font-size:15px;margin-top:6px}
 .stat .go{color:var(--blued);font-size:15px;margin-top:14px}
-/* the featured card: Andres's pick, full width above the rest, which stay in view order */
-.stat.feat{grid-column:1/-1;flex-direction:row;padding:0;overflow:hidden;min-height:0}
+/* the featured card: Andres's pick, two columns wide, first; the rest follow in view order */
+.stat.feat{grid-column:span 2;flex-direction:row;padding:0;overflow:hidden;min-height:0}
 .feat .txt{flex:1;display:flex;flex-direction:column;padding:clamp(28px,4vw,56px)}
 /* the still sits in a frame that takes the text's height, so it never makes the card taller */
-.feat .pic{position:relative;flex:none;width:min(34%,380px);overflow:hidden}
+.feat .pic{position:relative;flex:none;width:min(40%,380px);overflow:hidden}
 .feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s ease}
 .feat:hover .pic img{transform:scale(1.03)}
 .feat h3{margin-top:0;padding-top:clamp(20px,2.4vw,32px)}
 .feat .tag{align-self:flex-start;margin-bottom:20px;padding:6px 14px;border-radius:980px;background:rgba(41,151,255,.16);color:var(--blued);font:600 14px var(--fd)}
-.feat .n{font-size:clamp(64px,7vw,96px)}
+.feat .n{font-size:clamp(64px,6.4vw,92px)}
 .feat h3{font-size:clamp(28px,3.2vw,40px)}
 .feat .r,.feat .go{font-size:17px}
-@media (max-width:700px){.stat.feat{flex-direction:column-reverse}.feat .pic{width:100%;height:min(64vw,300px)}.feat .txt{padding:28px 24px 24px}}
+@media (max-width:700px){.stat.feat{grid-column:1/-1;flex-direction:column-reverse}.feat .pic{width:100%;height:min(64vw,300px)}.feat .txt{padding:28px 24px 24px}}
 .personal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:40px;color:var(--muted);font-size:15px}
 .personal a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:980px;background:#1d1d1f;color:var(--light);text-decoration:none;font-size:15px}
 .personal a:hover{background:#2a2a2d}
@@ -415,7 +416,8 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
     { n: '1.3M', u: 'Views Across Instagram and TikTok', t: '100 Thieves x Channing Tatum', c: 'MGM / United Artists', r: 'Writer, Director & Producer', p: 'TikTok', href: 'https://www.tiktok.com/@100thieves/video/7065061063427132718' },
     { fav: 'My Favorite', img: 'img/patrick-bagman.jpg', n: '821K', u: 'Views', t: 'Patrick Bagman', c: 'Peak Design Parody Skit', r: 'Shooter, Director & Producer', p: 'Instagram', href: 'https://www.instagram.com/peakdesign/reel/DIOwKrpsoIR/' },
     { n: '600K', u: 'Views', t: 'Pro Tripod with Jimmy Chin', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DLC-hpEMRFe/' },
-    { n: '322K', u: 'Views', t: 'Mini Jimmy Instructional', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DMNtQtysG1I/' }
+    { n: '322K', u: 'Views', t: 'Mini Jimmy Instructional', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DMNtQtysG1I/' },
+    { n: '77K', u: 'Views', t: 'Meet the Field Bracket', c: 'Peak Design Product Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DbDsZdYBj7P/' }
   ];
 
   const jobs = [
