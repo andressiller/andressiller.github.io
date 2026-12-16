@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andres Siller Portfolio</title>
+<meta name="claude:search" content="A one-page video producer portfolio with a showreel, a filterable grid of product launch films, branded series and documentaries, social video highlights with view counts, experience, toolkit and contact details. Alternating black and white sections with very large type, in the style of a minimal product launch page.">
+<meta name="description" content="Andres Siller: senior video producer and director. Branded content, product launches and documentaries for Peak Design, 100 Thieves, IGN, Lexus, Intel and MGM.">
+<meta property="og:title" content="Andres Siller, Senior Video Producer and Director">
+<meta property="og:description" content="Branded content, product launches and documentaries for Peak Design, 100 Thieves, IGN, Lexus, Intel and MGM.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/ArcaMajora3-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ArcaMajora3-Heavy.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Arca Majora 3 by Alfredo Marco Pradil (Hanken Design Co.), self-hosted. It comes in Bold and Heavy only. */
+@font-face{font-family:"Arca Majora";font-weight:400 700;font-display:swap;src:url(fonts/ArcaMajora3-Bold.woff2) format("woff2")}
+@font-face{font-family:"Arca Majora";font-weight:800 900;font-display:swap;src:url(fonts/ArcaMajora3-Heavy.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#1d1d1f;--mute:#6e6e73;--muted:#86868b;--light:#f5f5f7;--blue:#0071e3;--blued:#2997ff;
+--f:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,"Helvetica Neue",Arial,sans-serif;
+--fd:"Arca Majora",Futura,"Century Gothic",-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--fd);margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(56px,11vw,128px);line-height:1;font-weight:900}
+h2{font-size:clamp(38px,6vw,64px);line-height:1.05}
+h3{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.band{padding-block:clamp(72px,10vw,140px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.dark{background:#000;color:var(--light)}
+.gray{background:var(--light)}
+.sub{color:var(--mute);font-size:clamp(19px,2.2vw,24px);line-height:1.35;margin-top:16px;max-width:36ch}
+.dark .sub{color:var(--muted)}
+:focus-visible{outline:2px solid var(--blued);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:var(--light);padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:52px}
+nav b{font:600 17px var(--fd);white-space:nowrap}
+nav .scroll{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;font:600 14px var(--fd);text-decoration:none;color:#d2d2d7;padding:12px 0}
+nav .scroll a:hover{color:#fff}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:980px;background:var(--blue);color:#fff;text-decoration:none;font:600 17px var(--fd);border:0;cursor:pointer}
+.btn:hover{background:#0077ed}
+.btn.ghost{background:transparent;color:var(--blued);box-shadow:inset 0 0 0 1px var(--blued)}
+.btn.ghost:hover{background:rgba(41,151,255,.12)}
+
+/* hero */
+.hero{text-align:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.hero .role{font:600 clamp(19px,2.4vw,26px)/1.2 var(--fd);color:var(--muted);margin-bottom:14px}
+.hero .sub{margin-inline:auto;color:#a1a1a6;max-width:44ch}
+.hero .hi{font:700 clamp(24px,3vw,34px)/1.2 var(--fd);margin-top:28px;color:var(--light)}
+.hero .hi+.sub{margin-top:12px}
+.hero .btns{justify-content:center}
+.reel{display:block;position:relative;aspect-ratio:16/9;max-width:1140px;margin:clamp(44px,6vw,80px) auto 0;border-radius:clamp(16px,2vw,28px);overflow:hidden;background:radial-gradient(120% 90% at 25% 15%,#3a3a3c 0%,#1d1d1f 45%,#000 100%);text-decoration:none;color:#fff;transform-origin:50% 0}
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.mosaic img,.reel>img{width:100%;height:100%;object-fit:cover}
+.reel>img{position:absolute;inset:0}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72) 100%)}
+.reel .play{position:absolute;z-index:2;left:50%;top:50%;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);margin:calc(clamp(64px,9vw,96px)/-2) 0 0 calc(clamp(64px,9vw,96px)/-2);border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;transition:transform .3s}
+.reel:hover .play{transform:scale(1.06)}
+.reel .play svg{width:38%;height:38%;margin-left:6%}
+.reel .cap{position:absolute;z-index:2;left:clamp(18px,3vw,36px);bottom:clamp(16px,2.6vw,32px);text-align:left}
+.reel .cap b{display:block;font:600 clamp(20px,2.6vw,32px)/1.1 var(--fd)}
+.reel .cap span{color:#d2d2d7;font-size:15px}
+.brands{margin-top:clamp(56px,7vw,96px)}
+.brands p{color:var(--muted);font-size:15px}
+.brands ul{list-style:none;padding:0;margin:14px auto 0;max-width:980px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;font:600 clamp(19px,2.4vw,28px)/1.35 var(--fd);color:#6e6e73}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.reel{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 40%}}}
+@keyframes grow{from{transform:scale(.9)}to{transform:scale(1)}}
+
+/* work */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:980px;border:0;background:var(--light);color:var(--ink);font:600 15px var(--fd);cursor:pointer}
+.chips button:hover{background:#e8e8ed}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chips small{font-size:13px;opacity:.6;margin-left:4px}
+.grid{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px)}
+.card{display:block;text-decoration:none;color:inherit}
+.card[hidden]{display:none}
+.wide{grid-column:1/-1}
+.media{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}
+.wide .media{aspect-ratio:2.2/1}
+.media .fb{position:absolute;left:clamp(18px,2.4vw,28px);right:72px;bottom:clamp(16px,2vw,24px);color:#fff;font:600 clamp(22px,2.6vw,34px)/1.08 var(--fd);letter-spacing:-.015em}
+.media .fb small{display:block;font:500 15px/1.3 var(--f);color:rgba(255,255,255,.7);margin-bottom:6px;letter-spacing:0}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .media img{transform:scale(1.03)}
+.media .play{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.media .play svg{width:16px;height:16px;margin-left:2px}
+.meta{padding:18px 2px 0}
+.meta .client{font-size:15px;color:var(--mute);margin-bottom:4px}
+.meta h3{font-size:clamp(21px,2vw,24px)}
+.wide .meta h3{font-size:clamp(24px,2.8vw,32px)}
+.meta .note{font-size:17px;margin-top:8px;max-width:60ch}
+.meta .roles{margin-top:8px;font-size:15px;color:var(--mute)}
+.card:hover h3{color:var(--blue)}
+
+/* social */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{display:flex;flex-direction:column;min-height:320px;padding:28px 24px 24px;border-radius:24px;background:#1d1d1f;color:var(--light);text-decoration:none;transition:background .3s}
+.stat:hover{background:#2a2a2d}
+.stat .n{font:900 clamp(48px,5.4vw,76px)/1 var(--fd);letter-spacing:-.02em;white-space:nowrap}
+.stat .u{color:var(--muted);font-size:15px;margin-top:8px}
+.stat h3{margin-top:auto;padding-top:28px}
+.stat .r{color:var(--muted);font-size:15px;margin-top:6px}
+.stat .go{color:var(--blued);font-size:15px;margin-top:14px}
+.personal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:40px;color:var(--muted);font-size:15px}
+.personal a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:980px;background:#1d1d1f;color:var(--light);text-decoration:none;font-size:15px}
+.personal a:hover{background:#2a2a2d}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.bio p{font-size:clamp(19px,1.8vw,21px);line-height:1.5;color:var(--ink)}
+.bio p+p{margin-top:18px}
+.tiles{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(48px,6vw,80px)}
+.tile{flex:1 1 260px;background:var(--light);border-radius:24px;padding:32px 28px}
+.tile h3{font-size:clamp(24px,2.4vw,28px)}
+.tile p{color:var(--mute);margin-top:10px}
+.tile p b{color:var(--ink);font-weight:600}
+.white .tile{background:var(--light)}
+.gray .tile{background:#fff}
+
+/* experience */
+.jobs{list-style:none;padding:0;margin:0;border-top:1px solid #d2d2d7}
+.jobs li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid #d2d2d7}
+.jobs .y{color:var(--mute);font-size:15px;padding-top:4px}
+.jobs h3 span{color:var(--mute);font-weight:500}
+.jobs p{margin-top:8px;color:#424245;max-width:70ch}
+
+/* contact */
+.contact{text-align:center}
+.contact .sub{margin-inline:auto}
+.mail{display:inline-block;margin-top:36px;font:600 clamp(18px,5.6vw,48px)/1.15 var(--fd);color:var(--blued);text-decoration:none;letter-spacing:-.015em;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline}
+.contact .btns{justify-content:center}
+footer{background:#000;color:var(--muted);font-size:13px;padding:24px max(5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid #1d1d1f}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.fine{color:var(--muted);font-size:13px;margin-top:16px}
+
+/* player */
+dialog{width:min(1200px,94vw);max-width:none;padding:0;border:0;background:transparent;overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+dialog iframe{width:100%;height:100%;border:0;display:block}
+dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+
+/* Arca Majora carries every heading, label, title and short line; long paragraphs stay in Inter for easy reading. */
+.sub,.stat,.personal,.jobs .y,.jobs h3 span,.meta .client,.meta .roles,.reel .cap span,.brands p,.media .fb small{font-family:var(--fd)}
+@media (max-width:760px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .wide .media{aspect-ratio:16/9}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .jobs li{grid-template-columns:minmax(0,1fr)}
+ nav b{display:none}
+ nav .in{justify-content:center}
+ .reel .cap span{display:none}
+ .stat{min-height:0}
+ .stat h3{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+<script>
+{
+  const d = document.documentElement;
+  if (location.protocol.startsWith('http') && !/claude|anthropic/i.test(location.hostname)) d.classList.add('live');
+  const swap = i => { if (i.dataset.alt) { i.src = i.dataset.alt; i.dataset.alt = ''; } else i.remove(); };
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') swap(e.target); }, true);
+  document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && i.naturalWidth > 0 && i.naturalWidth <= 120) swap(i); }, true);
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="in">
+    <b>Andres Siller</b>
+    <div class="scroll">
+      <a href="#work">Work</a>
+      <a href="#social">Social</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band dark hero">
+  <div class="in">
+    <p class="role">Senior Video Producer and Director</p>
+    <h1>Andres Siller</h1>
+    <p class="hi">Hello there.</p>
+    <p class="sub">Telling stories through video is both my job and my passion. I lead, shoot and edit branded content, product launches and documentaries, most recently at Peak Design, 100 Thieves and IGN.</p>
+    <div class="btns">
+      <a class="btn" href="#work">See the Work</a>
+      <a class="btn ghost" href="#contact">Get in Touch</a>
+    </div>
+
+    <a class="reel" id="reel" href="https://vimeo.com/158551706" data-embed="https://player.vimeo.com/video/158551706?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0" target="_blank" rel="noopener" aria-label="Play the 2026 video reel">
+      <div class="mosaic" id="mosaic"></div>
+      <img src="https://vumbnail.com/158551706.jpg" alt="">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z" fill="#1d1d1f"/></svg></span>
+      <span class="cap"><b>Reel 2026</b><span>Highlights from a Decade of Branded and Product Work</span></span>
+    </a>
+
+    <div class="brands">
+      <p>Brands I've Made Work For</p>
+      <ul>
+        <li>MGM</li><li>Lexus</li><li>Adobe</li><li>Twitch</li><li>Intel</li><li>Heineken</li><li>Ubisoft</li><li>Sony</li><li>AT&amp;T</li><li>Amazon Studios</li><li>MSI</li><li>Honda</li><li>Taco Bell</li><li>White Castle</li><li>Peak Design</li><li>National Geographic Learning</li><li>USAA</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="in">
+    <div class="head">
+      <h2>Selected Work.</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band dark" id="social">
+  <div class="in">
+    <div class="head">
+      <div>
+        <h2>Social Highlights.</h2>
+        <p class="sub">Short-Form Cuts for Instagram and TikTok</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p class="fine">View counts are approximate, as of late 2026.</p>
+    <div class="personal">
+      <span>Personal Projects</span>
+      <a href="https://www.instagram.com/reel/C0hF71QRlFT/" target="_blank" rel="noopener">Bike Packing Lone Pine ↗</a>
+      <a href="https://www.instagram.com/reel/CW4wdTiAPCR/" target="_blank" rel="noopener">Anatomy of a Timelapse ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="about">
+  <div class="in">
+    <div class="two">
+      <h2>From Concept to Final Delivery.</h2>
+      <div class="bio">
+        <p>I'm a San Francisco-based video producer and filmmaker with over a decade of experience creating branded content, product launch campaigns, documentaries and original programming. At Peak Design, IGN and 100 Thieves I led projects from the first creative concept through final delivery.</p>
+        <p>I'm as comfortable directing a crew as I am shooting and editing a project myself, or building the technical systems behind studio and livestream productions. The goal is always work that feels true to the story, the brand and its audience.</p>
+        <p>I work fluently in English and Spanish. Off the clock I'm a cyclist, outdoor enthusiast and photographer.</p>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><h3>Creative Producer</h3><p>Ideation, scripting, directing, storytelling, production scoping and final delivery across branded and product campaigns.</p></div>
+      <div class="tile"><h3>Technical Producer</h3><p>Camera, lighting, audio, post and live production systems, from Peak Design's livestream setup to video engineering for the Outside Lands Host Stage.</p></div>
+      <div class="tile"><h3>Every Role on Set</h3><p>Shoots, edits, lights, animates and mixes sound at a professional level. Leads a crew or executes solo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gray" id="experience">
+  <div class="in">
+    <div class="head"><h2>Experience.</h2></div>
+    <ul class="jobs" id="jobs"></ul>
+  </div>
+</section>
+
+<section class="band white" id="toolkit">
+  <div class="in">
+    <div class="head"><h2>Toolkit.</h2></div>
+    <div class="tiles" id="tools" style="margin-top:0"></div>
+  </div>
+</section>
+
+<section class="band dark contact" id="contact">
+  <div class="in">
+    <h2>Get in Touch.</h2>
+    <a class="mail" href="mailto:siller.productions@gmail.com">siller.productions@gmail.com</a>
+    <div class="btns">
+      <a class="btn" href="https://www.linkedin.com/in/andres-siller/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Andres Siller</span>
+    <span>Videos shown belong to their respective brands and publishers.</span>
+  </div>
+</footer>
+
+<dialog id="player" aria-label="Video player">
+  <button class="x" id="close" aria-label="Close video">×</button>
+  <div class="frame"><iframe id="frame" title="Video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+</dialog>
+
+<script>
+{
+  const live = document.documentElement.classList.contains('live');
+  const yt = id => ({
+    thumb: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+    alt: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    url: `https://www.youtube.com/watch?v=${id}`,
+    embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
+  });
+  const drive = id => ({
+    thumb: `https://drive.google.com/thumbnail?id=${id}&sz=w1280`,
+    alt: '',
+    url: `https://drive.google.com/file/d/${id}/view`,
+    embed: `https://drive.google.com/file/d/${id}/preview`
+  });
+
+  const cats = { launch: 'Product Launches', branded: 'Branded Series', doc: 'Documentaries' };
+  const tone = { launch: ['#1c1c1e', '#48484a'], branded: ['#0a2342', '#1f5aa6'], doc: ['#3a0d14', '#8c1f2e'] };
+
+  // feat: always full width. The order is the one Andres chose.
+  const work = [
+    { t: 'Roller Pro', c: 'Peak Design', k: 'Product Launch', r: 'Shooter, Editor & Producer', cat: 'launch', feat: 1,
+      note: "Launch film for Peak Design's first rolling carry-on. The Kickstarter campaign raised $13.4M from 24,219 backers.", v: yt('qCXifXFxIRo') },
+    { t: 'Pro Tripod with Jimmy Chin', c: 'Peak Design', k: 'Product Launch', r: 'Shooter, Editor & Producer',
+      note: 'The Kickstarter campaign raised $4.6M from 5,533 backers.', cat: 'launch', v: yt('xcBovwfnU8k') },
+    { t: 'City Line Launch', c: 'Peak Design', k: 'Product Launch', r: 'Shooter, Editor & Producer', cat: 'launch',
+      note: "Shot across three distinct cities; this video blended a city-inspired original track with an upbeat tempo to complement the freshness of the new City Line.", v: yt('jeHV9_S1kSA') },
+    { t: 'Fast Travel: Brussels', c: 'IGN for White Castle', k: 'Travel Documentary', r: 'Writer, Director & Producer', cat: 'branded', feat: 1,
+      note: "Became the series' most viewed and most engaged episode at the time by integrating topical gaming elements.", v: yt('j2AEUZTtaSU') },
+    { t: '100 Thieves x Channing Tatum', c: 'MGM / United Artists', k: 'Unscripted Comedy Stunt', r: 'Writer, Director & Producer', cat: 'branded',
+      note: "Promo for Channing Tatum's movie “Dog” that exceeded the studio's viewership expectations on YouTube and social.", v: yt('9SjDpMkO_vA') },
+    { t: 'IGN Rigz', c: 'IGN for Intel', k: 'Reality PC Build-Off Show', r: 'Writer, Director & Technical Producer', cat: 'branded',
+      note: 'IGN original that authentically incorporated Intel products for a PC building enthusiast competition.', v: yt('w-tujSe6HlI') },
+    { t: 'Attack on Titan Apparel: Behind the Scenes', c: '100 Thieves', k: 'Making-Of Documentary', r: 'Writer, Director & Producer', cat: 'doc',
+      note: 'Exclusive look into the making of the 100 Thieves x Attack on Titan announcement video. The 13-piece collection sold out within minutes of going live just three days later.', v: yt('84EN4BF-FFQ') },
+    { t: 'Racing a Lexus Prototype', c: 'Lexus and 100 Thieves', k: 'Unscripted Experiential Feature', r: 'Writer, Director & Producer', cat: 'branded',
+      note: "Unscripted racing stunt for Lexus featuring 100 Thieves' top talent showcasing their RX 500h prototype.", v: yt('REVST7jSGb8') },
+    { t: 'The Making of Car Crash', c: '100 Thieves with eaJ', k: 'Making-Of Documentary', r: 'Writer, Director & Producer',
+      note: "Behind the scenes of eaJ's Car Crash music video in collaboration with 100 Thieves.", cat: 'doc', v: yt('V93QC2iZTHM') },
+    { t: 'IGN on the Six: Season 1 Wrap Sizzle', c: 'IGN for Ubisoft', k: '10-Part Series Wrap-Up', r: 'Writer, Director, Shooter & Technical Producer', cat: 'branded',
+      note: 'Sales campaign sizzle that showcased the success of Season 1 backed by impressive data metrics. This led to Ubisoft renewing IGN on the Six for two more seasons.',
+      v: { ...drive('1G7ImDjmMyHkwczuvbC_55HygHGOBiMqd'), thumb: 'img/ign-on-the-six.jpg' } },
+    { t: 'Travel Line Expansion', c: 'Peak Design', k: 'Product Launch', r: 'Shooter, Editor, Producer & VFX Supervisor', cat: 'launch', v: yt('7ZsFVoXgydA') },
+    { t: 'Outdoor Line', c: 'Peak Design', k: 'Product Launch', r: 'Shooter, Editor & Producer', cat: 'launch', v: yt('Tj4irTbOGJw') },
+    { t: 'The Making of Detroit: Become Human', c: 'IGN with Quantic Dream', k: 'Short Documentary', r: 'Director, Producer & Shooter', cat: 'doc', v: yt('w9qWMJHqypg') },
+    { t: 'The Making of Shadow of the Tomb Raider', c: 'IGN with Eidos-Montréal', k: 'IGN Exclusive', r: 'Director, Editor & Shooter', cat: 'doc', v: yt('RS5vRcF69ms') },
+    { t: 'Charging Moto Mounts', c: 'Peak Design', k: 'Product Launch', r: 'Shooter, Editor & Producer', cat: 'launch', v: yt('rkjKeOIUn9A') }
+  ];
+
+  const social = [
+    { n: '1.3M', u: 'Views Across Instagram and TikTok', t: '100 Thieves x Channing Tatum', c: 'MGM / United Artists', r: 'Writer, Director & Producer', p: 'TikTok', href: 'https://www.tiktok.com/t/ZPL8VVu43/' },
+    { n: '821K', u: 'Views', t: 'Patrick Bagman', c: 'Peak Design Parody Skit', r: 'Shooter, Director & Producer', p: 'Instagram', href: 'https://www.instagram.com/peakdesign/reel/DIOwKrpsoIR/' },
+    { n: '600K', u: 'Views', t: 'Pro Tripod with Jimmy Chin', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DLC-hpEMRFe/' },
+    { n: '322K', u: 'Views', t: 'Mini Jimmy Instructional', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DMNtQtysG1I/' }
+  ];
+
+  const jobs = [
+    { y: '2024 – 2026', t: 'Video Producer', c: 'Peak Design', p: 'In-house filmmaker on the marketing team. Produced, shot and edited launch and marketing films for bags, bike and moto mounts and camera straps, cut the paid social versions of each launch, and took technical ownership of the livestream workflow.' },
+    { y: '2021 – 2023', t: 'Senior Video Manager, Branded Content Lead', c: '100 Thieves', p: 'Led a team of producers delivering branded partnerships and developing creative for RFPs. Wrote, produced and directed branded videos with top gaming and entertainment talent for Lexus, Heineken, MGM and AT&T, and built the freelancer and vendor network to scale them.' },
+    { y: '2018 – 2021', t: 'Senior Branded Video Producer', c: 'IGN Entertainment', p: 'Wrote, produced, directed, shot and edited branded integrations, features and exclusives for Intel, Amazon Studios, Sony, Ubisoft and MSI, and pitched new formats, including IGN on the Six for Ubisoft.' },
+    { y: '2016 – 2018', t: 'Video Producer', c: 'Cengage Learning', p: 'Built the in-house production studio, produced, shot, lit and edited marketing videos for National Geographic Learning, and made motion graphics for 4LTR Press.' },
+    { y: '2015 – 2016', t: 'Videographer and Editor', c: 'Digital Accomplice', p: "Directed and filmed branded commercials on Twitch for Honda, Jack Link's, AMP Energy and Taco Bell, and wrote, directed and edited the original series Twin Tips and Quickies." },
+    { y: '2014 – 2016', t: 'Production Assistant', c: 'Film and Television', p: "Marvel's Ant-Man, Steve Jobs, San Andreas, Hulu's Chance and Netflix's 13 Reasons Why." },
+    { y: 'Education', t: 'BS in International Affairs', c: 'Florida State University', p: 'Focus in business marketing, minor in film studies.' }
+  ];
+
+  const tools = [
+    ['Camera', 'Sony FX6, FX9, FX3 and A7S III, Blackmagic URSA Mini Pro and Pocket Cinema Camera 4K, Canon C300 and iPhone.'],
+    ['Lighting and Motion', 'Studio, product and field lighting with DMX control. Expert user of DJI RS4 Pro and Ronin gimbals, sliders, DJI drones and Atomos monitors.'],
+    ['Post', 'Premiere Pro and After Effects at an expert level, plus Lightroom and Figma. Motion graphics, product launch films, trailers and 9:16 social cutdowns.'],
+    // Each extra string after the heading becomes its own paragraph: audio gear first, then streaming software.
+    ['Audio and Live', 'Audio: Zoom F6 and H6 recorders, a Sound Devices MixPre-10, and Allen & Heath SQ-6 and PreSonus mixing boards.',
+      'Livestreaming: multi-camera shows run in vMix, Wirecast and OBS, sent to streaming platforms over RTMP and SRT.'],
+    ['Workflow', 'Frame.io, ShareBrowser, iconik, Storyboarder, Jira, Trello, Asana and Google Workspace.']
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const play = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z" fill="#1d1d1f"/></svg>';
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = work.map(w => `
+    <a class="card" data-cat="${w.cat}"${w.feat ? ' data-feat' : ''} href="${esc(w.v.url)}" data-embed="${esc(w.v.embed)}" target="_blank" rel="noopener">
+      <div class="media" style="--a:${tone[w.cat][0]};--b:${tone[w.cat][1]}">
+        <span class="fb"><small>${esc(w.c)}</small>${esc(w.t)}</span>
+        <img src="${esc(w.v.thumb)}" data-alt="${esc(w.v.alt)}" alt="" loading="lazy">
+        <span class="play" aria-hidden="true">${play}</span>
+      </div>
+      <div class="meta">
+        <p class="client">${esc(w.c)} · ${esc(w.k)}</p>
+        <h3>${esc(w.t)}</h3>
+        ${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}
+        <p class="roles">${esc(w.r)}</p>
+      </div>
+    </a>`).join('');
+
+  const chips = document.getElementById('chips');
+  const count = k => work.filter(w => k === 'all' || w.cat === k).length;
+  chips.innerHTML = [['all', 'All'], ...Object.entries(cats)].map(([k, label], i) =>
+    `<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${i === 0}">${label}<small>${count(k)}</small></button>`).join('');
+  // Featured cards span both columns; if the rest leave an odd one out, the last one spans too, so the grid never has a hole.
+  const show = k => {
+    const vis = [];
+    for (const c of grid.children) {
+      c.hidden = !(k === 'all' || c.dataset.cat === k);
+      c.classList.toggle('wide', c.hasAttribute('data-feat'));
+      if (!c.hidden && !c.hasAttribute('data-feat')) vis.push(c);
+    }
+    if (vis.length % 2) vis[vis.length - 1].classList.add('wide');
+  };
+  show('all');
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of chips.children) x.setAttribute('aria-pressed', x === b);
+    show(b.dataset.k);
+  });
+
+  document.getElementById('mosaic').innerHTML = ['jeHV9_S1kSA', '9SjDpMkO_vA', 'j2AEUZTtaSU', 'REVST7jSGb8', 'xcBovwfnU8k', 'w9qWMJHqypg']
+    .map(id => { const v = yt(id); return `<img src="${v.thumb}" data-alt="${v.alt}" alt="">`; }).join('');
+
+  document.getElementById('stats').innerHTML = social.map(s => `
+    <a class="stat" href="${esc(s.href)}" target="_blank" rel="noopener">
+      <span class="n">${esc(s.n)}</span>
+      <span class="u">${esc(s.u)}</span>
+      <h3>${esc(s.t)}</h3>
+      <span class="r">${esc(s.c)}<br>${esc(s.r)}</span>
+      <span class="go">Watch on ${esc(s.p)} ↗</span>
+    </a>`).join('');
+
+  document.getElementById('jobs').innerHTML = jobs.map(j => `
+    <li><span class="y">${esc(j.y)}</span><div><h3>${esc(j.t)} <span>· ${esc(j.c)}</span></h3><p>${esc(j.p)}</p></div></li>`).join('');
+
+  document.getElementById('tools').innerHTML = tools.map(([h, ...ps]) => `<div class="tile"><h3>${esc(h)}</h3>${ps.map(p => `<p>${esc(p).replace(/^([A-Z][a-z]+):/, '<b>$1:</b>')}</p>`).join('')}</div>`).join('');
+
+  const dlg = document.getElementById('player');
+  const frame = document.getElementById('frame');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-embed]');
+    if (!a || !live || typeof dlg.showModal !== 'function') return;
+    e.preventDefault();
+    frame.src = a.dataset.embed;
+    dlg.showModal();
+  });
+  document.getElementById('close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+}
+</script>
+</body>
+</html>
