@@ -356,7 +356,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
   ];
 
   const social = [
-    { n: '1.3M', u: 'Combined Views From 4 Clips on Instagram and TikTok', t: '100 Thieves x Channing Tatum', c: 'Cut From the YouTube Video', r: 'Writer, Director & Producer', p: 'TikTok', go: 'Watch the Top Clip on TikTok', href: 'https://www.tiktok.com/t/ZPL8VVu43/' },
+    { n: '1.3M', u: 'Views Across Instagram and TikTok', t: '100 Thieves x Channing Tatum', c: 'MGM / United Artists', r: 'Writer, Director & Producer', p: 'TikTok', href: 'https://www.tiktok.com/t/ZPL8VVu43/' },
     { n: '821K', u: 'Views', t: 'Patrick Bagman', c: 'Peak Design Parody Skit', r: 'Shooter, Director & Producer', p: 'Instagram', href: 'https://www.instagram.com/peakdesign/reel/DIOwKrpsoIR/' },
     { n: '600K', u: 'Views', t: 'Pro Tripod with Jimmy Chin', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DLC-hpEMRFe/' },
     { n: '322K', u: 'Views', t: 'Mini Jimmy Instructional', c: 'Peak Design Launch', r: 'Shooter, Editor & Producer', p: 'Instagram', href: 'https://www.instagram.com/reel/DMNtQtysG1I/' }
@@ -432,7 +432,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
       <span class="u">${esc(s.u)}</span>
       <h3>${esc(s.t)}</h3>
       <span class="r">${esc(s.c)}<br>${esc(s.r)}</span>
-      <span class="go">${esc(s.go || 'Watch on ' + s.p)} ↗</span>
+      <span class="go">Watch on ${esc(s.p)} ↗</span>
     </a>`).join('');
 
   document.getElementById('jobs').innerHTML = jobs.map(j => `
