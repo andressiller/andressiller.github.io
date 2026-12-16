@@ -74,7 +74,7 @@ The one-page video portfolio of Andres Siller, a senior video producer and direc
 
 1. **Nav:** Work, Social, About, Photos, Experience, Contact. On phones the links are tightened to 12px gaps and 13px text so all six fit.
 2. **Hero (black)**
-   - Role line: "Senior Video Producer and Director". The name, then "Hello there.", then: "Telling stories through video is both my job and my passion. I lead, shoot, and edit branded content, product launches, and documentaries, most recently at Peak Design, 100 Thieves, and IGN."
+   - Role line: "Senior Video Producer and Director". The name, then "Hello there.", then: "Telling stories through video is both my profession and my passion. I produce, shoot, and edit everything from branded content and product launches to documentaries. Previously at Peak Design, 100 Thieves, and IGN Entertainment."
    - Buttons: "See the Work" and "Get in Touch".
    - Reel: a 3×2 mosaic of YouTube thumbnails (the Vimeo thumbnail is removed), caption "Reel 2026". It plays https://vimeo.com/158551706.
    - "Brands I've Worked With": MGM, Lexus, Adobe, Twitch, Intel, Heineken, Ubisoft, Sony, AT&T, Amazon Studios, MSI, Honda, Taco Bell, White Castle, Peak Design, National Geographic Learning, and USAA.
