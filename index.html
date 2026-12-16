@@ -109,25 +109,26 @@ nav .scroll a:hover{color:#fff}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
-.stat{display:flex;flex-direction:column;min-height:320px;padding:28px 24px 24px;border-radius:24px;background:#1d1d1f;color:var(--light);text-decoration:none;transition:background .3s}
+.stat{display:flex;flex-direction:column;padding:28px 24px 26px;border-radius:24px;background:#1d1d1f;color:var(--light);text-decoration:none;transition:background .3s}
 .stat:hover{background:#2a2a2d}
 .stat .n{font:900 clamp(48px,5.4vw,76px)/1 var(--fd);letter-spacing:-.02em;white-space:nowrap}
 .stat .u{color:var(--muted);font-size:15px;margin-top:8px}
-.stat h3{margin-top:auto;padding-top:28px}
+.stat h3{padding-top:24px}
 .stat .r{color:var(--muted);font-size:15px;margin-top:6px}
 .stat .go{color:var(--blued);font-size:15px;margin-top:14px}
 /* the featured card: Andres's pick, two columns wide, first; the rest follow in view order */
 .stat.feat{grid-column:span 2;flex-direction:row;padding:0;overflow:hidden;min-height:0}
-.feat .txt{flex:1;display:flex;flex-direction:column;padding:clamp(28px,4vw,56px)}
+.feat .txt{flex:1;display:flex;flex-direction:column;padding:clamp(28px,3.4vw,48px)}
 /* the still sits in a frame that takes the text's height, so it never makes the card taller */
 .feat .pic{position:relative;flex:none;width:min(40%,380px);overflow:hidden}
 .feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s ease}
 .feat:hover .pic img{transform:scale(1.03)}
-.feat h3{margin-top:0;padding-top:clamp(20px,2.4vw,32px)}
+.feat h3{padding-top:clamp(20px,2.4vw,32px)}
 .feat .tag{align-self:flex-start;margin-bottom:20px;padding:6px 14px;border-radius:980px;background:rgba(41,151,255,.16);color:var(--blued);font:600 14px var(--fd)}
 .feat .n{font-size:clamp(64px,6.4vw,92px)}
 .feat h3{font-size:clamp(28px,3.2vw,40px)}
 .feat .r,.feat .go{font-size:17px}
+@media (min-width:1001px){.feat+.stat{justify-content:center;padding:clamp(28px,3.4vw,48px) clamp(24px,2.6vw,36px)}.feat+.stat .n{font-size:clamp(56px,5.6vw,80px)}}
 @media (max-width:700px){.stat.feat{grid-column:1/-1;flex-direction:column-reverse}.feat .pic{width:100%;height:min(64vw,300px)}.feat .txt{padding:28px 24px 24px}}
 .personal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:40px;color:var(--muted);font-size:15px}
 .personal a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:980px;background:#1d1d1f;color:var(--light);text-decoration:none;font-size:15px}
@@ -200,7 +201,6 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
  nav .scroll{gap:12px}
  nav .scroll a{font-size:13px}
  .reel .cap span{display:none}
- .stat{min-height:0}
  .stat h3{padding-top:20px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
