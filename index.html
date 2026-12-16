@@ -149,6 +149,25 @@ footer{background:#000;color:var(--muted);font-size:13px;padding:24px max(5vw,16
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .fine{color:var(--muted);font-size:13px;margin-top:16px}
 
+/* photography: a sideways shelf of full, uncropped frames at one shared height */
+.arrows{display:flex;gap:12px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#f5f5f7;font:400 26px/1 var(--f);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.arrows button:hover{background:#424245}
+.arrows button:disabled{opacity:.35;cursor:default}
+@media (hover:none){.arrows{display:none}}
+.shelf{--gut:max(5vw,16px,calc((100vw - 1240px)/2));--h:min(clamp(320px,60vh,600px),calc((100vw - 72px)*1.25));display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+.shelf::-webkit-scrollbar{display:none}
+.shelf::after{content:"";flex:0 0 1px}
+.shelf button{flex:none;height:var(--h);padding:0;border:0;border-radius:18px;overflow:hidden;background:#1d1d1f;cursor:zoom-in;scroll-snap-align:start}
+.shelf img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.shelf button:hover img{transform:scale(1.03)}
+dialog.viewer{width:fit-content;max-width:none}
+.viewer img{display:block;max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:14px}
+.viewer .x{top:12px;right:12px;background:rgba(29,29,31,.72)}
+.viewer .step{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(29,29,31,.72);color:#fff;font:400 26px/1 var(--f);padding:0 0 3px;cursor:pointer}
+.viewer .step.prev{left:12px}
+.viewer .step.next{right:12px}
+dialog.viewer:focus-visible{outline:none}
 /* player */
 dialog{width:min(1200px,94vw);max-width:none;padding:0;border:0;background:transparent;overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.88)}
@@ -165,6 +184,8 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
  .jobs li{grid-template-columns:minmax(0,1fr)}
  nav b{display:none}
  nav .in{justify-content:center}
+ nav .scroll{gap:12px}
+ nav .scroll a{font-size:13px}
  .reel .cap span{display:none}
  .stat{min-height:0}
  .stat h3{padding-top:20px}
@@ -190,6 +211,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
       <a href="#work">Work</a>
       <a href="#social">Social</a>
       <a href="#about">About</a>
+      <a href="#photos">Photos</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
@@ -269,6 +291,22 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
   </div>
 </section>
 
+<section class="band dark" id="photos">
+  <div class="in">
+    <div class="head">
+      <div>
+        <h2>Photography.</h2>
+        <p class="sub">Personal Work, Shot in My Spare Time</p>
+      </div>
+      <div class="arrows">
+        <button type="button" id="shelfPrev" aria-label="Scroll photos back">‹</button>
+        <button type="button" id="shelfNext" aria-label="Scroll photos forward">›</button>
+      </div>
+    </div>
+  </div>
+  <div class="shelf" id="shelf" tabindex="0" role="region" aria-label="Photo gallery. Scroll sideways to see more."></div>
+</section>
+
 <section class="band gray" id="experience">
   <div class="in">
     <div class="head"><h2>Experience.</h2></div>
@@ -304,6 +342,12 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
 <dialog id="player" aria-label="Video player">
   <button class="x" id="close" aria-label="Close video">×</button>
   <div class="frame"><iframe id="frame" title="Video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+</dialog>
+<dialog id="viewer" class="viewer" aria-label="Photo viewer" autofocus>
+  <img id="vImg" alt="">
+  <button class="x" id="vClose" aria-label="Close photo">×</button>
+  <button class="step prev" id="vPrev" aria-label="Previous photo">‹</button>
+  <button class="step next" id="vNext" aria-label="Next photo">›</button>
 </dialog>
 
 <script>
@@ -452,6 +496,59 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
   document.getElementById('close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+
+  // Photography, in the order Andres chose. f: file name in img/photos (the -s file is the gallery size), w/h: full size in pixels.
+  const photos = [
+    { f: 'golden-gate-skyline', w: 1349, h: 2000, alt: 'A Golden Gate Bridge tower in front of the San Francisco skyline under amber clouds' },
+    { f: 'bunker-cyclist', w: 1500, h: 2000, alt: 'A cyclist in golden light inside a concrete bunker, looking out toward the sunset' },
+    { f: 'handlebars', w: 1125, h: 2000, alt: "Looking down at a road bike's handlebars and bike computer as the road blurs past" },
+    { f: 'beach-silhouette', w: 1500, h: 2000, alt: 'A cyclist silhouetted against a pink and orange sunset over the ocean' },
+    { f: 'half-dome', w: 1500, h: 2000, alt: 'Half Dome in Yosemite lit by the last sun under pink clouds' },
+    { f: 'forest-cyclist', w: 1500, h: 2000, alt: 'A cyclist riding fast through a forest, the trees streaked with motion blur' },
+    { f: 'golden-gate-fog', w: 1500, h: 2000, alt: 'The top of a Golden Gate Bridge tower rising out of a sea of fog' },
+    { f: 'valley-overlook', w: 1600, h: 2000, alt: 'A hiker on a granite boulder looking out over a forested valley and granite cliffs' },
+    { f: 'pink-beanie', w: 1125, h: 2000, alt: 'A smiling woman in a pink beanie and green jacket, backlit by the sun in a pine forest' }
+  ];
+  const shelf = document.getElementById('shelf');
+  shelf.innerHTML = photos.map((p, i) => `
+    <button type="button" data-i="${i}" style="aspect-ratio:${p.w}/${p.h}" aria-label="View larger: ${esc(p.alt)}">
+      <img src="img/photos/${p.f}-s.webp" width="${Math.round(p.w * 1240 / p.h)}" height="1240" alt=""${i > 2 ? ' loading="lazy"' : ''} decoding="async">
+    </button>`).join('');
+  const sPrev = document.getElementById('shelfPrev'), sNext = document.getElementById('shelfNext');
+  const ends = () => {
+    sPrev.disabled = shelf.scrollLeft < 8;
+    sNext.disabled = shelf.scrollLeft + shelf.clientWidth > shelf.scrollWidth - 8;
+  };
+  shelf.addEventListener('scroll', ends, { passive: true });
+  addEventListener('resize', ends);
+  ends();
+  sPrev.addEventListener('click', () => shelf.scrollBy({ left: -shelf.clientWidth * .7, behavior: 'smooth' }));
+  sNext.addEventListener('click', () => shelf.scrollBy({ left: shelf.clientWidth * .7, behavior: 'smooth' }));
+
+  const viewer = document.getElementById('viewer'), vImg = document.getElementById('vImg');
+  let at = 0;
+  const showPhoto = i => {
+    at = (i + photos.length) % photos.length;
+    const p = photos[at];
+    vImg.src = `img/photos/${p.f}.webp`;
+    vImg.width = p.w; vImg.height = p.h;
+    vImg.alt = p.alt;
+  };
+  shelf.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    showPhoto(+b.dataset.i);
+    if (typeof viewer.showModal === 'function') viewer.showModal();
+    else window.open(vImg.src, '_blank', 'noopener');
+  });
+  document.getElementById('vPrev').addEventListener('click', () => showPhoto(at - 1));
+  document.getElementById('vNext').addEventListener('click', () => showPhoto(at + 1));
+  document.getElementById('vClose').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') showPhoto(at - 1);
+    if (e.key === 'ArrowRight') showPhoto(at + 1);
+  });
 }
 </script>
 </body>
