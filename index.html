@@ -118,13 +118,16 @@ nav .scroll a:hover{color:#fff}
 /* the featured card: Andres's pick, full width above the rest, which stay in view order */
 .stat.feat{grid-column:1/-1;flex-direction:row;padding:0;overflow:hidden;min-height:0}
 .feat .txt{flex:1;display:flex;flex-direction:column;padding:clamp(28px,4vw,56px)}
-.feat img{flex:none;width:min(42%,460px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;transition:transform .6s ease}
-.feat:hover img{transform:scale(1.03)}
-.feat .tag{align-self:flex-start;margin-bottom:24px;padding:6px 14px;border-radius:980px;background:rgba(41,151,255,.16);color:var(--blued);font:600 14px var(--fd)}
-.feat .n{font-size:clamp(64px,8vw,112px)}
+/* the still sits in a frame that takes the text's height, so it never makes the card taller */
+.feat .pic{position:relative;flex:none;width:min(34%,380px);overflow:hidden}
+.feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s ease}
+.feat:hover .pic img{transform:scale(1.03)}
+.feat h3{margin-top:0;padding-top:clamp(20px,2.4vw,32px)}
+.feat .tag{align-self:flex-start;margin-bottom:20px;padding:6px 14px;border-radius:980px;background:rgba(41,151,255,.16);color:var(--blued);font:600 14px var(--fd)}
+.feat .n{font-size:clamp(64px,7vw,96px)}
 .feat h3{font-size:clamp(28px,3.2vw,40px)}
 .feat .r,.feat .go{font-size:17px}
-@media (max-width:700px){.stat.feat{flex-direction:column-reverse}.feat img{width:100%;height:min(90vw,460px);aspect-ratio:auto}.feat .txt{padding:28px 24px 24px}}
+@media (max-width:700px){.stat.feat{flex-direction:column-reverse}.feat .pic{width:100%;height:min(64vw,300px)}.feat .txt{padding:28px 24px 24px}}
 .personal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:40px;color:var(--muted);font-size:15px}
 .personal a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:980px;background:#1d1d1f;color:var(--light);text-decoration:none;font-size:15px}
 .personal a:hover{background:#2a2a2d}
@@ -490,7 +493,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
       <span class="r">${esc(s.c)}<br>${esc(s.r)}</span>
       <span class="go">Watch on ${esc(s.p)} ↗</span>${s.fav ? `
       </div>
-      <img src="${esc(s.img)}" width="667" height="1080" alt="The Patrick Bagman character in a clear raincoat, holding up a rolling bag">` : ''}
+      <div class="pic"><img src="${esc(s.img)}" width="667" height="1080" alt="The Patrick Bagman character in a clear raincoat, holding up a rolling bag"></div>` : ''}
     </a>`;
   document.getElementById('stats').innerHTML = [...social.filter(s => s.fav), ...social.filter(s => !s.fav)].map(statCard).join('');
 
