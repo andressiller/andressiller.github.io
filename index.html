@@ -192,9 +192,6 @@ dialog{width:min(1200px,94vw);max-width:none;padding:0;border:0;background:trans
 dialog::backdrop{background:rgba(0,0,0,.88)}
 dialog .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
 dialog iframe{width:100%;height:100%;border:0;display:block}
-dialog .fallback{width:fit-content;max-width:100%;margin:14px auto 0;padding:2px 18px;border-radius:24px;background:#1d1d1f;text-align:center;font:500 15px/1.4 var(--f);color:#a1a1a6}
-dialog .fallback a{display:inline-block;padding:10px 4px;color:var(--blued);text-decoration:none}
-dialog .fallback a:hover{text-decoration:underline}
 dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
 /* Arca Majora carries every heading, label, title, and short line; long paragraphs stay in Inter for easy reading. */
@@ -364,7 +361,6 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
 <dialog id="player" aria-label="Video player">
   <button class="x" id="close" aria-label="Close video">×</button>
   <div class="frame"><iframe id="frame" title="Video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-  <p class="fallback">Video not playing? <a id="watchOut" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
 </dialog>
 <dialog id="viewer" class="viewer" aria-label="Photo viewer" autofocus>
   <img id="vImg" alt="">
@@ -380,7 +376,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
     thumb: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
     alt: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
     url: `https://www.youtube.com/watch?v=${id}`,
-    embed: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
+    embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`
   });
   const drive = id => ({
     thumb: `https://drive.google.com/thumbnail?id=${id}&sz=w1280`,
@@ -529,9 +525,6 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
     if (!a || !live || typeof dlg.showModal !== 'function') return;
     e.preventDefault();
     frame.src = a.dataset.embed;
-    const out = document.getElementById('watchOut');
-    out.href = a.href;
-    out.textContent = `Watch on ${/vimeo/.test(a.href) ? 'Vimeo' : /drive\.google/.test(a.href) ? 'Google Drive' : 'YouTube'} ↗`;
     dlg.showModal();
   });
   document.getElementById('close').addEventListener('click', () => dlg.close());
