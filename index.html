@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andres Siller Portfolio</title>
-<meta name="claude:search" content="A one-page video producer portfolio with a showreel, a filterable grid of product launch films, branded series, and documentaries, social video highlights with view counts, experience, toolkit, and contact details. Alternating black and white sections with very large type, in the style of a minimal product launch page.">
+<meta name="claude:search" content="A one-page video producer portfolio that opens on a full-screen, muted sneak peek of the showreel, short clips in a shuffled order behind the name, then the showreel itself, a filterable grid of product launch films, branded series, and documentaries, social video highlights with view counts, experience, toolkit, and contact details. Alternating black and white sections with very large type, in the style of a minimal product launch page.">
 <meta name="description" content="Andres Siller: video producer, director, and creative lead. Branded content, product launches, and documentaries for Peak Design, 100 Thieves, IGN, Lexus, Intel, and MGM.">
 <meta property="og:title" content="Andres Siller, Producer, Director &amp; Creative Lead">
 <meta property="og:description" content="Branded content, product launches, and documentaries for Peak Design, 100 Thieves, IGN, Lexus, Intel, and MGM.">
@@ -14,10 +14,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/ArcaMajora3-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ArcaMajora3-Heavy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Arca Majora 3 by Alfredo Marco Pradil (Hanken Design Co.), self-hosted. It comes in Bold and Heavy only. */
 @font-face{font-family:"Arca Majora";font-weight:400 700;font-display:swap;src:url(fonts/ArcaMajora3-Bold.woff2) format("woff2")}
 @font-face{font-family:"Arca Majora";font-weight:800 900;font-display:swap;src:url(fonts/ArcaMajora3-Heavy.woff2) format("woff2")}
+/* Anton (SIL Open Font License, fonts/Anton-OFL.txt) sets only the hero name */
+@font-face{font-family:Anton;font-display:swap;src:url(fonts/Anton-Regular.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#1d1d1f;--mute:#6e6e73;--muted:#86868b;--light:#f5f5f7;--blue:#0071e3;--blued:#2997ff;
 --f:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,"Helvetica Neue",Arial,sans-serif;
 --fd:"Arca Majora",Futura,"Century Gothic",-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Helvetica Neue",Arial,sans-serif}
@@ -54,11 +57,52 @@ nav .scroll a:hover{color:#fff}
 .btn.ghost{background:transparent;color:var(--blued);box-shadow:inset 0 0 0 1px var(--blued)}
 .btn.ghost:hover{background:rgba(41,151,255,.12)}
 
+/* film hero: a sneak peek of the reel, styled after the ChatGPT example Andres chose. Nine mini cuts play full screen,
+   muted, with straight cuts, in a new random order on every visit. The video runs up behind the menu bar. */
+.film{--bottom:max(5.4svh,28px,env(safe-area-inset-bottom,0px));position:relative;display:flex;min-height:max(560px,100svh);margin-top:-52px;padding:52px max(3.5vw,16px,env(safe-area-inset-right,0px)) 0 max(3.5vw,16px,env(safe-area-inset-left,0px));background:#000;color:#fff;overflow:hidden;isolation:isolate}
+.clips,.clips>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clips{z-index:0}
+.clips video{opacity:0}
+.clips video.on{opacity:1}
+/* darker at the bottom and on the left, where the type sits */
+.film .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,10,.8),transparent 34%),linear-gradient(90deg,rgba(8,12,18,.46) 0%,rgba(8,11,16,.17) 40%,transparent 68%),linear-gradient(180deg,rgba(5,9,20,.2),transparent 30%)}
+.film>.in{position:relative;flex:1;width:100%;max-width:none;margin:0}
+.film .copy{position:absolute;left:0;right:0;bottom:50%;transform:translateY(51%)}
+.film .roles{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1em;font:700 clamp(13px,1.05vw,18px)/1.4 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:#f5f5f7;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.film .roles i{font-style:normal;color:var(--blued)}
+.film h1{margin:.15em 0 .2em -.03em;font:400 min(13.05vw,20.4svh)/.97 Anton,"Arial Narrow",Impact,sans-serif;letter-spacing:-.01em;color:#f5f5f7;text-shadow:0 2px 40px rgba(0,0,0,.2)}
+.film .watch{display:inline-flex;align-items:center;gap:15px;min-height:44px;font:700 clamp(16px,1.26vw,22px) var(--fd);color:#fff;text-decoration:none}
+.film .play{display:grid;place-items:center;flex:none;width:clamp(52px,4.4vw,76px);aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;transition:transform .25s}
+.film .play svg{width:38%;height:38%;margin-left:6%}
+.film .time{display:inline-flex;align-items:center;font:400 .78em ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.03em;color:rgba(255,255,255,.72)}
+.film .time::before{content:"";width:1px;height:.95em;margin-right:15px;background:rgba(255,255,255,.4)}
+.film .bottom{position:absolute;left:0;right:0;bottom:var(--bottom);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.film .scroll{display:flex;align-items:center;gap:13px;flex:none;min-height:44px;font:700 11px/1.5 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none}
+.film .scroll svg{width:22px;height:22px}
+.film .highlights{display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);min-width:0}
+.film .toggle{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background .25s,color .25s}
+.film .toggle svg{width:16px;height:16px}
+@media (hover:hover){.film .watch:hover .play{transform:scale(1.07)}.film .toggle:hover{background:#fff;color:#1d1d1f}}
+/* portrait screens: the type sits lower, over a taller scrim, and the tall cuts play */
+@media (orientation:portrait){
+  .film .copy{bottom:21svh;transform:none}
+  .film .shade{background:linear-gradient(0deg,rgba(3,5,10,.85) 0%,rgba(8,11,14,.3) 60%,transparent 78%),linear-gradient(rgba(5,9,17,.33),transparent 25%)}
+  .film h1{font-size:min(23.5vw,16svh)}
+  }
+/* phones */
+@media (max-width:760px){
+  .film .roles{font-size:clamp(11px,3.3vw,15px);gap:0 .8em;letter-spacing:.11em}
+  .film .watch{font-size:16px;gap:12px}
+  .film .play{width:50px}
+  .film .bottom,.film .highlights{gap:10px}
+  .film .toggle{width:44px;height:44px}
+}
+
 /* hero */
 .hero{text-align:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
 .hero .role{font:600 clamp(19px,2.4vw,26px)/1.2 var(--fd);color:var(--muted);margin-bottom:14px}
 .hero .sub{margin-inline:auto;color:#a1a1a6;max-width:44ch}
-.hero .hi{font:700 clamp(24px,3vw,34px)/1.2 var(--fd);margin-top:28px;color:var(--light)}
+.hero .hi{font:700 clamp(32px,4.4vw,52px)/1.1 var(--fd);color:var(--light)}
 .hero .hi+.sub{margin-top:12px}
 .hero .btns{justify-content:center}
 .reel{display:block;position:relative;aspect-ratio:16/9;max-width:1140px;margin:clamp(44px,6vw,80px) auto 0;border-radius:clamp(16px,2vw,28px);overflow:hidden;background:radial-gradient(120% 90% at 25% 15%,#3a3a3c 0%,#1d1d1f 45%,#000 100%);text-decoration:none;color:#fff;transform-origin:50% 0}
@@ -191,6 +235,7 @@ dialog.viewer:focus-visible{outline:none}
 dialog{width:min(1200px,94vw);max-width:none;padding:0;border:0;background:transparent;overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.88)}
 dialog .frame{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+dialog .frame video{display:none;width:100%;height:100%;background:#000}dialog.file .frame video{display:block}dialog.file .frame iframe{display:none}
 dialog iframe{width:100%;height:100%;border:0;display:block}
 dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
@@ -236,16 +281,44 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
   </div>
 </nav>
 
-<header class="band dark hero">
+<header class="film" id="film" aria-label="Highlights from Andres Siller's work">
+  <div class="clips" aria-hidden="true">
+    <img class="still" alt="" fetchpriority="high">
+    <video muted playsinline preload="auto" disablepictureinpicture></video>
+    <video muted playsinline preload="auto" disablepictureinpicture></video>
+  </div>
+  <script>
+  // A new random order on every visit, chosen here so the first clip's still loads right away.
+  window.heroClips = (() => {
+    const c = ['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c08', 'c09', 'c10'];
+    for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+    return c;
+  })();
+  document.querySelector('#film .still').src = `hero/${matchMedia('(max-aspect-ratio: 1/1)').matches ? 'tall' : 'wide'}/${heroClips[0]}.jpg`;
+  </script>
+  <div class="shade"></div>
   <div class="in">
-    <p class="role">Producer, Director &amp; Creative Lead</p>
-    <h1>Andres Siller</h1>
+    <div class="copy">
+      <p class="roles">Producer <i aria-hidden="true">/</i> Director <i aria-hidden="true">/</i> Creative Lead</p>
+      <h1>Andres<br>Siller</h1>
+      <a class="watch" href="https://vimeo.com/158551706" data-embed="https://player.vimeo.com/video/158551706?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0" target="_blank" rel="noopener">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.9c0-.9.8-1.3 1.6-.9l13.1 8.1c.8.5.8 1.3 0 1.8L7.6 21c-.8.4-1.6 0-1.6-.9z" fill="currentColor"/></svg></span>
+        Play Showreel <span class="time">01:42</span>
+      </a>
+    </div>
+    <div class="bottom">
+      <a class="scroll" href="#intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Scroll to Explore</span></a>
+      <div class="highlights">
+        <button type="button" class="toggle" id="toggle" aria-label="Pause highlights"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band dark hero" id="intro">
+  <div class="in">
     <p class="hi">Hello there.</p>
     <p class="sub">Telling stories through video is both my profession and passion. I produce, shoot, and edit everything from branded content and product launches to documentaries. Previously at Peak Design, 100 Thieves, and IGN Entertainment.</p>
-    <div class="btns">
-      <a class="btn" href="#work">See the Work</a>
-      <a class="btn ghost" href="#contact">Get in Touch</a>
-    </div>
 
     <a class="reel" id="reel" href="https://vimeo.com/158551706" data-embed="https://player.vimeo.com/video/158551706?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0" target="_blank" rel="noopener" aria-label="Play the 2026 video reel">
       <div class="mosaic" id="mosaic"></div>
@@ -260,7 +333,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
       </ul>
     </div>
   </div>
-</header>
+</section>
 
 <main>
 <section class="band" id="work">
@@ -360,7 +433,7 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
 
 <dialog id="player" aria-label="Video player">
   <button class="x" id="close" aria-label="Close video">×</button>
-  <div class="frame"><iframe id="frame" title="Video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+  <div class="frame"><video id="clip" controls playsinline preload="none"></video><iframe id="frame" title="Video player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
 </dialog>
 <dialog id="viewer" class="viewer" aria-label="Photo viewer" autofocus>
   <img id="vImg" alt="">
@@ -520,16 +593,21 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
 
   const dlg = document.getElementById('player');
   const frame = document.getElementById('frame');
+  const clip = document.getElementById('clip');
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-embed]');
-    if (!a || !live || typeof dlg.showModal !== 'function') return;
+    // Off the live site (this preview), embedded players are blocked, so the reel plays from a local copy in the same pop-up.
+    const file = !live && a?.dataset.file;
+    if (!a || !(live || file) || typeof dlg.showModal !== 'function') return;
     e.preventDefault();
-    frame.src = a.dataset.embed;
+    dlg.classList.toggle('file', !!file);
+    if (file) clip.src = file; else frame.src = a.dataset.embed;
     dlg.showModal();
+    if (file) clip.play().catch(() => {});
   });
   document.getElementById('close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+  dlg.addEventListener('close', () => { frame.src = 'about:blank'; clip.pause(); clip.removeAttribute('src'); clip.load(); });
 
   // Photography, in the order Andres chose. f: file name in img/photos (the -s file is the gallery size), w/h: full size in pixels.
   const photos = [
@@ -585,6 +663,88 @@ dialog .x{position:absolute;right:0;top:-56px;width:44px;height:44px;border-radi
     if (e.key === 'ArrowLeft') showPhoto(at - 1);
     if (e.key === 'ArrowRight') showPhoto(at + 1);
   });
+}
+</script>
+<script>
+{
+  // Hero highlights: a sneak peek of the reel. Andres's nine mini cuts play muted and full screen, with straight cuts,
+  // in a new random order on every visit. Each has a wide (16:9) and a tall (9:16) cut in hero/.
+  const clips = window.heroClips;
+  const film = document.getElementById('film');
+  const still = film.querySelector('.still');
+  const layers = [...film.querySelectorAll('video')];
+  const toggle = document.getElementById('toggle');
+  const tall = matchMedia('(max-aspect-ratio: 1/1)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const icons = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6c0-.8.9-1.3 1.6-.8l10.6 6.9c.6.4.6 1.3 0 1.7L8.6 19.3c-.7.4-1.6 0-1.6-.9z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16" stroke="currentColor" stroke-width="3.2" fill="none"/></svg>'
+  };
+  let cur = 0, front = 1, seen = true;
+  // Reduced motion and data saver start on a still; the play button starts the clips.
+  let held = calm.matches || !!navigator.connection?.saveData;
+  const src = (i, ext) => `hero/${tall.matches ? 'tall' : 'wide'}/${clips[i]}.${ext}`;
+  const next = () => (cur + 1) % clips.length;
+
+  function label() {
+    toggle.setAttribute('aria-label', (held ? 'Play' : 'Pause') + ' highlights');
+    toggle.innerHTML = held ? icons.play : icons.pause;
+  }
+  // Only the clip in front plays, and only while the hero is on screen and no video or photo is open.
+  function run() {
+    const v = layers[front];
+    layers[front ^ 1].pause();
+    if (held || !seen || document.hidden || document.querySelector('dialog[open]')) { v.pause(); return; }
+    if (v.getAttribute('src') !== src(cur, 'mp4')) v.src = src(cur, 'mp4');
+    v.play().catch(e => { if (e.name === 'NotAllowedError') { held = true; label(); } });
+  }
+  function show(i) {
+    cur = (i + clips.length) % clips.length;
+    still.src = src(cur, 'jpg');
+    front ^= 1;
+    const v = layers[front];
+    if (v.getAttribute('src') === src(cur, 'mp4') && v.currentTime) v.currentTime = 0;
+    // While paused, the still of the current clip shows until play.
+    if (held) layers.forEach(l => l.classList.remove('on'));
+    run();
+  }
+  layers.forEach((v, k) => {
+    v.addEventListener('playing', () => {
+      if (k !== front) return;
+      // A straight cut: the new clip comes to the front at once, and the next one loads behind it.
+      v.style.zIndex = 2;
+      v.classList.add('on');
+      const back = layers[k ^ 1];
+      back.style.zIndex = 1;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (front !== k) return;
+        back.classList.remove('on');
+        back.pause();
+        if (back.getAttribute('src') !== src(next(), 'mp4')) back.src = src(next(), 'mp4');
+      }));
+    });
+    v.addEventListener('ended', () => { if (k === front) show(next()); });
+    v.addEventListener('error', () => { if (k === front && !held) setTimeout(() => { if (layers[front] === v) show(next()); }, 4000); });
+  });
+
+  toggle.addEventListener('click', () => {
+    held = !held;
+    label();
+    run();
+  });
+  // Pauses once the hero is tucked behind the menu bar.
+  const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { rootMargin: '-80px 0px 0px 0px' });
+  watch.observe(film);
+  document.addEventListener('visibilitychange', run);
+  const dialogs = new MutationObserver(run);
+  document.querySelectorAll('dialog').forEach(d => dialogs.observe(d, { attributes: true, attributeFilter: ['open'] }));
+  tall.addEventListener('change', () => {
+    layers.forEach(l => { l.classList.remove('on'); l.removeAttribute('src'); l.load(); });
+    show(cur);
+  });
+  calm.addEventListener('change', () => { held = calm.matches; label(); run(); });
+  label();
+  show(0);
 }
 </script>
 </body>
